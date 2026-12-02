@@ -144,7 +144,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
         }
 
         .video-controls {
@@ -312,6 +312,9 @@
         }
 
         @media (max-width: 1024px) {
+            .container { height: auto; }
+            .nav-bar { width: 100%; }
+            .news-banner-wrapper { max-width: 100%; }
             .main-content {
                 grid-template-columns: 1fr;
                 gap: 40px;
@@ -363,6 +366,63 @@
                 font-size: 18px;
             }
         }
+        /* Обновлённое оформление главной */
+        body { background: #101316; color: #f5f7f8; }
+        .container { max-width: 1440px; height: auto; padding: 28px clamp(20px, 5vw, 72px) 80px; }
+        .nav-bar { width: 100%; margin: 0 0 clamp(56px, 8vw, 120px); align-items: stretch; border-bottom: 1px solid #394047; position: relative; }
+        .nav-bar::after { content: ''; position: absolute; bottom: -2px; left: 0; width: clamp(90px, 14%, 180px); height: 3px; background: #008adf; transform: skewX(-28deg); transform-origin: left; }
+        .nav-button { width: auto; padding: 18px 26px; background: transparent; font-weight: 600; }
+        .nav-button.left { margin-right: auto; padding-left: 0; color: #fff; font-size: clamp(20px, 2.4vw, 32px); letter-spacing: -.03em; }
+        .nav-button.middle, .nav-button.right { font-size: 15px; color: #d3dae0; text-transform: uppercase; letter-spacing: .07em; }
+        .nav-button.right { color: #fff; background: #007fc9; padding-left: 32px; padding-right: 32px; }
+        .nav-button:hover { background: #1d252b; color: #fff; }
+        .nav-button.left, .nav-button.right { border-radius: 0; }
+        .main-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 76px); min-height: 0; align-items: center; }
+        .text-content { gap: 24px; }
+        .text-content::before { content: 'СКОРОСТЬ. ХАРАКТЕР. КАРЕЛИЯ.'; color: #3ab4f5; font: 700 12px Arial, sans-serif; letter-spacing: .13em; }
+        .text-block-large { font-size: clamp(44px, 5.2vw, 76px); font-weight: 800; line-height: .98; letter-spacing: -.04em; }
+        .text-block-small { color: #bac3c9; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.55; }
+        .video-container { padding-bottom: 56.25%; background: #080a0c; border: 1px solid #39434a; border-radius: 4px 28px 4px 28px; box-shadow: 0 20px 60px #0008; }
+        .news-section { width: 100%; margin: 0; padding: 80px max(20px, calc((100% - 1296px) / 2)); background: #e8ebed; align-items: stretch; }
+        .news-header { padding: 0; margin-bottom: 32px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; }
+        .news-banner-wrapper { width: 100%; max-width: 100%; border: 0; border-radius: 4px 28px 4px 28px; overflow: hidden; background: #1b242a; }
+        .news-banner { width: 100%; height: auto; aspect-ratio: 1200 / 383; border: 0; }
+        .news-banner-text { padding: 20px 24px; font-size: clamp(22px, 3vw, 36px); text-align: left; text-shadow: none; }
+        .news-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .news-item { width: 100%; height: auto; aspect-ratio: auto; border: 0; border-radius: 4px 24px 4px 24px; background: #fff; }
+        .news-item-image { flex: none; height: auto; aspect-ratio: 16 / 9; }
+        .news-item-text { background: #fff; text-align: left; font-size: clamp(16px, 1.5vw, 21px); line-height: 1.4; padding: 24px; }
+        @media (max-width: 1024px) { .main-content { grid-template-columns: 1fr; } .text-block-large { font-size: clamp(42px, 8vw, 72px); } }
+        @media (max-width: 768px) {
+            .container { padding: 18px 20px 56px; }
+            .nav-bar { flex-direction: row; flex-wrap: wrap; margin-bottom: 56px; }
+            .nav-button.left { flex-basis: 100%; text-align: left; padding: 16px 0; }
+            .nav-button.middle, .nav-button.right { width: auto; padding: 12px 20px 16px 0; border-radius: 0 !important; }
+            .nav-button.right { background: transparent; color: #3ab4f5; }
+            .news-section { padding: 56px 20px; }
+            .news-items { grid-template-columns: 1fr; }
+        }
+        /* Кинематографичная версия */
+        body { background: #101316; }
+        .container { max-width: none; padding: 0; background: #101316; }
+        .nav-bar { max-width: 1440px; margin: auto; padding: 16px clamp(20px, 5vw, 72px); border: 0; }
+        .nav-bar::after { left: clamp(20px, 5vw, 72px); }
+        .nav-button { display: flex; align-items: center; text-decoration: none; }
+        .nav-button.right { background: transparent; color: #fff; border: 1px solid #177dba; }
+        .main-content { position: relative; isolation: isolate; max-width: none; min-height: 570px; padding: clamp(72px, 8vw, 120px) max(20px, calc((100% - 1296px) / 2)); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+        .main-content::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, #0b1014 7%, #111820e8 47%, #111820a8 100%), url('2.png') center 53% / cover no-repeat; }
+        .main-content::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #101316 0%, transparent 36%); pointer-events: none; }
+        .text-block-large { font-style: italic; text-shadow: 0 3px 20px #0009; }
+        .text-block-large p:last-child { color: #198eff; }
+        .text-block-small { color: #e4e9ec; }
+        .video-container { border-radius: 2px; border-color: #ffffff55; box-shadow: 0 18px 70px #0009; }
+        .news-section { background: #14191d; color: #fff; padding-top: 72px; }
+        .news-header { color: #fff; font-style: italic; display: flex; align-items: center; gap: 20px; }
+        .news-header::before { content: ''; display: block; width: 10px; height: .85em; background: #168dff; transform: skewX(-20deg); }
+        .news-banner-wrapper, .news-item { border-radius: 2px; box-shadow: none; border-bottom: 3px solid #168dff; }
+        .news-banner-text, .news-item-text { background: #1d242a; color: #fff; }
+        @media (max-width: 1024px) { .main-content { grid-template-columns: 1fr; min-height: 0; padding: 70px 24px; } }
+        @media (max-width: 768px) { .nav-bar { padding: 10px 20px; } .nav-button.right { border: 0; } .main-content { padding: 58px 20px; } .news-section { padding: 56px 20px; } }
     </style>
 </head>
 <body>
@@ -370,11 +430,11 @@
         <!-- Навигационная панель -->
         <nav class="nav-bar">
             <button class="nav-button left">РАЛЛИ КАРЕЛИЯ</button>
-            <button class="nav-button middle">Новости</button>
-            <button class="nav-button right">Турниры</button>
+            <a class="nav-button middle" href="#news">Новости</a>
+            <a class="nav-button right" href="#about">О ралли &#8599;</a>
         </nav>
         <!-- Основной контент -->
-        <main class="main-content">
+        <main class="main-content" id="about">
             <!-- Текстовые блоки -->
             <div class="text-content">
                 <div class="text-block-large">
@@ -392,22 +452,17 @@
 
             <!-- Видео блок -->
             <div class="video-container">
-                <video id="rallyVideo" controls autoplay muted playsinline loop>
-                    <source src="video.mp4" type="video/mp4">
+                <video id="rallyVideo" controls playsinline preload="metadata" poster="2.png">
+                    <source src="rally-promo.mp4" type="video/mp4">
                     Ваш браузер не поддерживает воспроизведение видео.
                 </video>
-                <div class="video-controls" onclick="toggleMute()">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                    </svg>
-                </div>
             </div>
         </main>
 
     </div>
 
     <!-- Блок новостей -->
-    <section class="news-section">
+    <section class="news-section" id="news">
         <h2 class="news-header">НОВОСТИ</h2>
         
         <!-- Большой баннер "УЖЕ СКОРО" -->
@@ -431,31 +486,6 @@
         </div>
     </section>
 
-    <script>
-        function toggleMute() {
-            const video = document.getElementById('rallyVideo');
-            video.muted = !video.muted;
-        }
-
-        // Автозапуск видео при загрузке страницы
-        window.addEventListener('DOMContentLoaded', function() {
-            const video = document.getElementById('rallyVideo');
-            
-            // Попытка запуска сразу
-            const playPromise = video.play();
-            
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    // Если автозапуск не удался, попробуем после загрузки данных
-                    video.addEventListener('loadeddata', function() {
-                        video.play().catch(err => {
-                            console.log('Автозапуск видео не удался:', err);
-                        });
-                    }, { once: true });
-                });
-            }
-        });
-    </script>
 </body>
 </html>
 
