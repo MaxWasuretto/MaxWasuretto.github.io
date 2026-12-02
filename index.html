@@ -423,13 +423,29 @@
         .news-banner-text, .news-item-text { background: #1d242a; color: #fff; }
         @media (max-width: 1024px) { .main-content { grid-template-columns: 1fr; min-height: 0; padding: 70px 24px; } }
         @media (max-width: 768px) { .nav-bar { padding: 10px 20px; } .nav-button.right { border: 0; } .main-content { padding: 58px 20px; } .news-section { padding: 56px 20px; } }
+        /* Логотип остаётся на месте, подпись раскрывается рядом с ним. */
+        .nav-button.brand { position: relative; flex: 0 0 auto; min-width: 0; margin-right: auto; padding: 8px 0; background: transparent; overflow: visible; }
+        .brand-logo { display: block; width: 150px; height: auto; flex: none; }
+        .brand-reveal { position: absolute; left: 164px; top: 50%; width: 320px; overflow: hidden; pointer-events: none; transform: translateY(-50%); }
+        .brand-label { display: block; color: #fff; font-family: 'Suzuki Alstare Extreme Racing', 'Arial', sans-serif; font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.03em; white-space: nowrap; opacity: 0; transform: translateX(-100%); transition: transform .35s ease, opacity .25s ease; }
+        .nav-bar::after { display: none; }
+        .brand::after { content: ''; position: absolute; left: 0; bottom: -16px; height: 3px; width: 100%; background: #008adf; opacity: 0; transform: skewX(-28deg); transform-origin: left; transition: width .35s ease, opacity .2s ease; pointer-events: none; }
+        .brand:hover::after, .brand:focus-visible::after { width: 414px; opacity: 1; }
+        .brand:hover .brand-label, .brand:focus-visible .brand-label { opacity: 1; transform: translateX(0); }
+        .brand:focus-visible { outline: 2px solid #3ab4f5; outline-offset: 4px; }
+        .news-item-text { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .news-item-title { flex: 1; }
+        .news-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: #aeb8bf; font: 500 13px/1.4 Arial, sans-serif; }
+        @media (hover: none) { .brand-label { opacity: 1; transform: translateX(0); } }
+        @media (prefers-reduced-motion: reduce) { .brand-label { transition: none; } }
+        @media (max-width: 768px) { .nav-button.brand { flex-basis: 100%; padding: 12px 0; } .brand-logo { width: 120px; } .brand-reveal { left: 132px; width: calc(100% - 132px); } .brand-label { font-size: 20px; } .brand::after { bottom: 0; } .brand:hover::after, .brand:focus-visible::after { width: min(100%, 288px); } }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Навигационная панель -->
         <nav class="nav-bar">
-            <button class="nav-button left">РАЛЛИ КАРЕЛИЯ</button>
+            <a class="nav-button brand" href="#about" aria-label="Ралли Карелия — к началу страницы"><img class="brand-logo" src="logo-rk.png" alt=""><span class="brand-reveal" aria-hidden="true"><span class="brand-label">РАЛЛИ КАРЕЛИЯ</span></span></a>
             <a class="nav-button middle" href="#news">Новости</a>
             <a class="nav-button right" href="#about">О ралли &#8599;</a>
         </nav>
@@ -452,7 +468,7 @@
 
             <!-- Видео блок -->
             <div class="video-container">
-                <video id="rallyVideo" controls playsinline preload="metadata" poster="2.png">
+                <video id="rallyVideo" controls playsinline preload="metadata" poster="rally-poster.jpg">
                     <source src="rally-promo.mp4" type="video/mp4">
                     Ваш браузер не поддерживает воспроизведение видео.
                 </video>
@@ -477,11 +493,11 @@
         <div class="news-items">
             <div class="news-item">
                 <img src="2.png" alt="Новость 1" class="news-item-image">
-                <div class="news-item-text">Успешный дебют братьев Семёновых на недавнем РК2024!</div>
+                <div class="news-item-text"><div class="news-item-title">Успешный дебют братьев Семёновых на недавнем РК2024!</div><div class="news-meta"><span>#дебют</span><time datetime="2025-01-15T12:00">15.01.2025 12:00</time></div></div>
             </div>
             <div class="news-item">
                 <img src="3.png" alt="Новость 2" class="news-item-image">
-                <div class="news-item-text">Сход с дистанции - не приговор!<p>Сафронов и Крупин о своём опыте</p></div>
+                <div class="news-item-text"><div class="news-item-title">Сход с дистанции - не приговор!<p>Сафронов и Крупин о своём опыте</p></div><div class="news-meta"><span>#историиэкипажей</span><time datetime="2025-01-26T15:30">26.01.2025 15:30</time></div></div>
             </div>
         </div>
     </section>
